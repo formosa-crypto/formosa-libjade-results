@@ -53,6 +53,9 @@ export function dur(s) {
 export const minutes = s => (s / 60).toFixed(s >= 600 ? 0 : 1);
 // bytes: "1.23 GB", "456 MB"
 export const bytes = b => b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${Math.round(b / 1e6)} MB`;
+// a stack, in kilobytes: "13.9 kB", "171 kB"; axis ticks without the unit
+export const kb = b => `${(b / 1e3).toFixed(b >= 1e5 ? 0 : 1)} kB`;
+export const kbTick = b => b ? `${+(b / 1e3).toFixed(1)}k` : "0";
 
 // A change between a and b where lower is better. verdict: "better",
 // "worse" or "same" (within noise); rendered as icon + signed % + word.

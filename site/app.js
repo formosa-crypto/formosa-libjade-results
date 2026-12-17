@@ -15,7 +15,7 @@
 // Commit ids may be abbreviated. In compare links, a PR run is written
 // pr<number>:<sha>, or pr<number> for the PR's latest run.
 
-import { el, short, day, dur, minutes, bytes, cycles, kcycles, kround, delta, deltaEl } from "./util.js";
+import { el, short, day, dur, minutes, bytes, kb, kbTick, cycles, kcycles, kround, delta, deltaEl } from "./util.js";
 import { lineChart, legend, barsH } from "./chart.js";
 import { sunburst } from "./sunburst.js";
 
@@ -82,9 +82,14 @@ const prChecksFile = (n, sha) => fetchJSON(`data/pr/${n}/checks/${sha}.json`);
 const proofsSeries = () => fetchJSON("series/proofs.json");
 const checksSeries = () => fetchJSON("series/checks.json");
 const benchSeries = runner => fetchJSON(`series/bench-${runner}.json`);
-// a bench result file -> { "scheme|backend|operation": [median, p25, p75] }
+// a bench result file -> { "scheme|backend|operation": [median, p25, p75,
+// stack bytes, heap allocations] }; the last two are null before the bench
+// measured them (the stack is exact: the same inputs give the same frames)
 const toM = d => Object.fromEntries((d.results || []).map(r =>
-  [`${r.scheme}|${r.backend}|${r.operation}`, [r.median, r.p25 ?? r.median, r.p75 ?? r.median]]));
+  [`${r.scheme}|${r.backend}|${r.operation}`,
+   [r.median, r.p25 ?? r.median, r.p75 ?? r.median, r.stack_bytes ?? null, r.heap_allocs ?? null]]));
+const hasStack = m => Object.values(m).some(v => v[3] != null);
+const STACK_WORDS = ["less stack", "more stack"];
 
 function resolve(id) {
   if (!id) return null;
@@ -347,7 +352,8 @@ function benchCard(runner, params, start, series) {
   const card = el("div", { class: "card" });
   card.append(el("h2", { text: `Benchmarks · ${runner}` }),
               el("p", { class: "sub", text: "Median cycles per operation (median over the passes); the band spans the " +
-                "passes' quartiles. Click a legend entry to hide a backend; click a commit to compare it with the previous one." }));
+                "passes' quartiles. Then the stack of each operation, where the bench measured it. " +
+                "Click a legend entry to hide a backend; click a commit to compare it with the previous one." }));
   if (!bc.length) { card.append(el("div", { class: "empty", text: "No benchmarks yet." })); return card; }
   const keys = new Set(Object.keys(series.m).filter(k => bc.some(([c]) => val(c, k))));
   const schemes = [...new Set([...keys].map(k => k.split("|")[0]))].sort(bySchemeOrder);
@@ -393,13 +399,39 @@ function benchCard(runner, params, start, series) {
       yFormat: kcycles, height: 190, onPick: x => go(`#/compare/${COMMITS[x].commit}`),
       aria: `${scheme} ${op} cycles per commit` }));
   }
+  // the stack, once some commit of the window has it
+  const stackOf = (c, key) => val(c, key)?.[3] ?? null;
+  const withStack = opOrder.some(op => backends.some(b => bc.some(([c]) => stackOf(c, `${scheme}|${b}|${op}`) != null)));
+  if (withStack) {
+    card.append(el("h3", { text: "Stack", style: "margin-top:10px" }));
+    const sgrid = el("div", { class: "grid3" });
+    card.append(sgrid);
+    for (const op of opOrder) {
+      const cell = el("div");
+      sgrid.append(cell);
+      cell.append(el("h3", { text: op, style: "margin-top:4px" }));
+      const series = shared.map(s => {
+        const key = `${scheme}|${s.key}|${op}`;
+        const ser = { key: s.key, label: s.label, color: s.color, points: bc.filter(([c]) => stackOf(c, key) != null)
+          .map(([c, i]) => ({ x: i, y: stackOf(c, key) })) };
+        Object.defineProperty(ser, "hidden", { get: () => s.hidden });
+        return ser;
+      });
+      charts.push(lineChart(cell, series, { xLabel: x => short(COMMITS[x].commit), xTitle, envMarks: marks,
+        yFormat: kb, height: 150, onPick: x => go(`#/compare/${COMMITS[x].commit}`),
+        aria: `${scheme} ${op} stack per commit` }));
+    }
+  }
   const last = bc[bc.length - 1][0];
+  const lastStack = withStack && opOrder.some(op => backends.some(b => stackOf(last, `${scheme}|${b}|${op}`) != null));
   const tb = el("tbody");
   for (const b of backends) tb.append(el("tr", {}, el("td", { text: b }),
-    ...opOrder.map(op => { const v = val(last, `${scheme}|${b}|${op}`); return el("td", { class: "num", text: v ? cycles(v[0]) : "" }); })));
+    ...opOrder.map(op => { const v = val(last, `${scheme}|${b}|${op}`); return el("td", { class: "num", text: v ? cycles(v[0]) : "" }); }),
+    ...(lastStack ? opOrder.map(op => { const s = stackOf(last, `${scheme}|${b}|${op}`); return el("td", { class: "num", text: s != null ? cycles(s) : "" }); }) : [])));
   card.append(el("details", {}, el("summary", { text: `Table view: ${scheme} at the latest commit (${short(last.commit)})` }),
     el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { text: "backend" }),
-      ...opOrder.map(o => el("th", { class: "num", text: o })))), tb))));
+      ...opOrder.map(o => el("th", { class: "num", text: `${o} cycles` })),
+      ...(lastStack ? opOrder.map(o => el("th", { class: "num", text: `${o} stack` })) : []))), tb))));
   return card;
 }
 
@@ -438,6 +470,7 @@ async function commitView(c, params) {
     view.append(card);
     card.append(el("h2", { text: `Benchmarks · ${runner}` }),
       el("p", { class: "sub", text: `Median cycles, ${b.reps || 1} passes × ${b.iters || "?"} iterations${fromPr(b)}; ± half the passes' interquartile range. ` +
+        "Stack: the bytes below the stack pointer that the operation writes, measured on a painted stack. " +
         Object.entries(b.env || {}).map(([k, v]) => `${k}: ${v}`).join(" · ") }));
     const host = el("div");
     card.append(host);
@@ -528,36 +561,50 @@ function fileTable(rows, head, summary, limit) {
 }
 
 // bench tables per scheme; with `base`, a comparison (base -> m)
+// The tables of a scheme: the cycles, then the stack when B has it. A stack
+// change is exact (no noise): any difference gets a verdict; a backend that
+// allocates on the heap says how many times.
 function benchTables(m, base, { schemes: only = null, heading = true } = {}) {
   const wrap = el("div");
   const schemes = only || [...new Set(Object.keys(m).map(k => k.split("|")[0]))].sort(bySchemeOrder);
+  const table = (ops, rows, what) => el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {},
+    el("th", { text: what }), ...ops.map(o => el("th", { class: "num", text: o })))), el("tbody", {}, ...rows)));
   for (const s of schemes) {
     const ks = Object.keys(m).filter(k => k.startsWith(s + "|"));
     const backends = [...new Set(ks.map(k => k.split("|")[1]))].sort(byBackend);
     const ops0 = [...new Set(ks.map(k => k.split("|")[2]))];
     const ops = (ops0.includes("keypair") ? OPS.KEM : OPS.SIG).filter(o => ops0.includes(o));
-    const tb = el("tbody");
+    const rows = [], srows = [];
     for (const b of backends) {
-      const cells = [];
+      const cells = [], scells = [];
       for (const op of ops) {
         const v = m[`${s}|${b}|${op}`];
-        if (!v) { cells.push(el("td")); continue; }
+        if (!v) { cells.push(el("td")); scells.push(el("td")); continue; }
+        const heap = v[4] > 0 ? ` (${v[4]} mallocs)` : "";
+        const a = base?.[`${s}|${b}|${op}`];
         if (!base) {
           const half = v[0] ? (v[2] - v[1]) / 2 / v[0] : 0;
           cells.push(el("td", { class: "num", text: `${cycles(v[0])} ±${(100 * half).toFixed(1)}%` }));
+          scells.push(el("td", { class: "num", text: v[3] != null ? cycles(v[3]) + heap : "" }));
+        } else if (!a) {
+          cells.push(el("td", { class: "num", text: `${cycles(v[0])} (new)` }));
+          scells.push(el("td", { class: "num", text: v[3] != null ? `${cycles(v[3])}${heap} (new)` : "" }));
         } else {
-          const a = base[`${s}|${b}|${op}`];
-          if (!a) { cells.push(el("td", { class: "num", text: `${cycles(v[0])} (new)` })); continue; }
           const sig = (v[1] > a[2] || v[2] < a[1]) && Math.abs(v[0] - a[0]) / a[0] >= NOISE.bench;
           cells.push(el("td", { class: "num" }, el("div", { text: `${cycles(a[0])} → ${cycles(v[0])}` }),
                                  deltaEl(delta(a[0], v[0], sig))));
+          if (v[3] == null) scells.push(el("td"));
+          else if (a[3] == null) scells.push(el("td", { class: "num", text: `${cycles(v[3])}${heap} (new)` }));
+          else scells.push(el("td", { class: "num" }, el("div", { text: `${cycles(a[3])} → ${cycles(v[3])}${heap}` }),
+                                     deltaEl(delta(a[3], v[3], a[3] !== v[3]), null, STACK_WORDS)));
         }
       }
-      tb.append(el("tr", {}, el("td", { text: b }), ...cells));
+      rows.push(el("tr", {}, el("td", { text: b }), ...cells));
+      srows.push(el("tr", {}, el("td", { text: b }), ...scells));
     }
     if (heading) wrap.append(el("h3", { text: s }));
-    wrap.append(el("div", { class: "tw" }, el("table", {}, el("thead", {}, el("tr", {},
-      el("th", { text: "backend" }), ...ops.map(o => el("th", { class: "num", text: o })))), tb)));
+    wrap.append(table(ops, rows, "cycles"));
+    if (ks.some(k => m[k][3] != null)) wrap.append(table(ops, srows, "stack (bytes)"));
   }
   return wrap;
 }
@@ -579,7 +626,8 @@ function benchBars(runner, m) {
   const charts = [];
   legend(wrap, shared, () => charts.forEach(c => c.redraw()));
   wrap.append(el("p", { class: "sub", style: "margin:2px 0 0",
-    text: "Bars: median cycles (lower is better); ×n: relative to jasmin. Hover a bar for the passes' quartiles." }));
+    text: "Bars: median cycles (lower is better); ×n: relative to jasmin. Hover a bar for the passes' quartiles. " +
+      (hasStack(m) ? "Second row: the stack of the operation." : "") }));
   for (const s of schemes) {
     const ks = Object.keys(m).filter(k => k.startsWith(s + "|"));
     const ops0 = [...new Set(ks.map(k => k.split("|")[2]))];
@@ -603,6 +651,25 @@ function benchBars(runner, m) {
                                       labels: oi === 0,
                                       aria: `${s} ${op}: median cycles per backend` }));
     }
+    if (ks.some(k => m[k][3] != null)) {
+      const sgrid = el("div", { class: "grid3 ops" });
+      wrap.append(sgrid);
+      for (const [oi, op] of ops.entries()) {
+        const cell = el("div", { class: "op" });
+        sgrid.append(cell);
+        cell.append(el("div", { class: "opname", text: `${op} · stack` }));
+        const jas = m[`${s}|jasmin|${op}`];
+        const rows = shared.filter(b => m[`${s}|${b.key}|${op}`]?.[3] != null).map(b => {
+          const v = m[`${s}|${b.key}|${op}`][3];
+          const r = { key: b.key, label: b.label, color: b.color, value: v,
+                      note: jas?.[3] != null && b.key !== "jasmin" ? `×${(v / jas[3]).toFixed(2)}` : null };
+          Object.defineProperty(r, "hidden", { get: () => b.hidden });
+          return r;
+        });
+        charts.push(barsH(cell, rows, { format: kb, tickFormat: kbTick, title: `${s} ${op} · stack`,
+                                        labels: oi === 0, aria: `${s} ${op}: stack per backend` }));
+      }
+    }
     wrap.append(el("details", {}, el("summary", { text: `Table view: ${s}` }),
                    benchTables(m, null, { schemes: [s], heading: false })));
   }
@@ -620,16 +687,19 @@ function envNotice(diffs, what) {
 // counts only if the passes' quartiles separate and it exceeds the floor.
 function benchCompare(ma, mb) {
   const wrap = el("div");
-  let better = 0, worse = 0;
+  let better = 0, worse = 0, less = 0, more = 0, stacks = 0;
   for (const k of Object.keys(mb)) {
     const x = ma[k], y = mb[k];
     if (!x) continue;
     const sig = (y[1] > x[2] || y[2] < x[1]) && Math.abs(y[0] - x[0]) / x[0] >= NOISE.bench;
     if (sig) y[0] < x[0] ? better++ : worse++;
+    if (x[3] != null && y[3] != null) { stacks++; if (y[3] < x[3]) less++; else if (y[3] > x[3]) more++; }
   }
   const n = Object.keys(mb).length;
   wrap.append(el("p", { class: "sub", text: `${better} faster, ${worse} slower, ${n - better - worse} unchanged ` +
-    `(of ${n} measurements). Cells: A → B median cycles.` }), benchTables(mb, ma));
+    `(of ${n} measurements). Cells: A → B median cycles` +
+    (stacks ? `; stack: ${less} smaller, ${more} larger, ${stacks - less - more} equal (of ${stacks} measured in both).` : ".") }),
+    benchTables(mb, ma));
   return wrap;
 }
 

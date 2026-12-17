@@ -21,8 +21,9 @@ Output (into OUT_DIR, rebuilt on every deploy):
     series/proofs.json       proof time per commit (total, per top-level
                              directory) and peak memory of the run,
                              column-wise, for the Trends tab
-    series/bench-<r>.json    median and quartiles per measurement and commit,
-                             column-wise, for the Trends tab
+    series/bench-<r>.json    median and quartiles of the cycles, and the
+                             stack, per measurement and commit, column-wise,
+                             for the Trends tab
     series/checks.json       outcome (1 passed, 0 failed) per check, target
                              and commit, column-wise, for the Checks tab
     pr/<number>.json         one PR's runs (per head commit: bench, proofs
@@ -62,9 +63,11 @@ def instant(date):
 
 
 def bench_m(d):
-    """'scheme|backend|operation' -> [median, p25, p75]"""
+    """'scheme|backend|operation' -> [median, p25, p75, stack bytes (null
+    before the bench measured it)]"""
     return {f'{r["scheme"]}|{r["backend"]}|{r["operation"]}':
-            [r["median"], r.get("p25", r["median"]), r.get("p75", r["median"])]
+            [r["median"], r.get("p25", r["median"]), r.get("p75", r["median"]),
+             r.get("stack_bytes")]
             for r in d.get("results", [])}
 
 
