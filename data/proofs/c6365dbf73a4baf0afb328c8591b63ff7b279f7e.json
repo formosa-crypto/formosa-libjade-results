@@ -1,0 +1,1956 @@
+{
+ "meta": {
+  "repo": "formosa-crypto/formosa-libjade",
+  "branch": "main",
+  "commit": "c6365dbf73a4baf0afb328c8591b63ff7b279f7e",
+  "commit_date": "2026-12-23T08:13:40+01:00",
+  "subject": "proofs: two proofs repaired for the soundness fixes of EasyCrypt main",
+  "run_id": 51273717522,
+  "date": "2026-12-23T02:58:11.206953+00:00",
+  "machine": {
+   "runner": "GitHub Actions 1000031603",
+   "arch": "x86_64",
+   "cpus": 4,
+   "jobs": 2
+  },
+  "tools": {
+   "easycrypt": "7e79a07e8edff1e4a786b0daeca88d932c1b7b2c",
+   "z3": "Z3 version 4.13.4 - 64 bit",
+   "cvc5": "This is cvc5 version 1.3.0"
+  },
+  "files": 385,
+  "total_seconds": 12631.4,
+  "max_file_maxrss": 9919938560,
+  "reused": {
+   "commit": "e5bff8071f0197f28f900c29f2e940ada35f0711",
+   "run_id": 51227730334
+  }
+ },
+ "files": [
+  {
+   "path": "core/eclib/Agree.ec",
+   "seconds": 2.3,
+   "maxrss": 178262016
+  },
+  {
+   "path": "core/eclib/CircuitBindings.ec",
+   "seconds": 10.4,
+   "maxrss": 517697536
+  },
+  {
+   "path": "core/eclib/CircuitBindingsExtra.ec",
+   "seconds": 6.8,
+   "maxrss": 411037696
+  },
+  {
+   "path": "core/eclib/CoreUtils.ec",
+   "seconds": 0.4,
+   "maxrss": 80474112
+  },
+  {
+   "path": "core/eclib/DistrExtra.ec",
+   "seconds": 25.1,
+   "maxrss": 422563840
+  },
+  {
+   "path": "core/eclib/EclibExtra.ec",
+   "seconds": 9.2,
+   "maxrss": 357306368
+  },
+  {
+   "path": "core/eclib/JArrayExtra.ec",
+   "seconds": 6.8,
+   "maxrss": 309628928
+  },
+  {
+   "path": "core/eclib/JModelExtra.ec",
+   "seconds": 25.2,
+   "maxrss": 576606208
+  },
+  {
+   "path": "core/eclib/JWordExtra.ec",
+   "seconds": 19.9,
+   "maxrss": 373792768
+  },
+  {
+   "path": "core/eclib/JWordList.ec",
+   "seconds": 25.2,
+   "maxrss": 420732928
+  },
+  {
+   "path": "core/eclib/JWord_extra.ec",
+   "seconds": 13.7,
+   "maxrss": 326385664
+  },
+  {
+   "path": "core/eclib/ListExtra.ec",
+   "seconds": 1.3,
+   "maxrss": 102113280
+  },
+  {
+   "path": "core/eclib/List_extra.ec",
+   "seconds": 2.8,
+   "maxrss": 208175104
+  },
+  {
+   "path": "core/eclib/Listred.ec",
+   "seconds": 1.8,
+   "maxrss": 160571392
+  },
+  {
+   "path": "core/eclib/MinMaxSimplify.ec",
+   "seconds": 0.7,
+   "maxrss": 83238912
+  },
+  {
+   "path": "core/eclib/Rejstream.ec",
+   "seconds": 6.0,
+   "maxrss": 266899456
+  },
+  {
+   "path": "core/eclib/W16extra.ec",
+   "seconds": 4.2,
+   "maxrss": 234700800
+  },
+  {
+   "path": "core/eclib/W8extra.ec",
+   "seconds": 2.9,
+   "maxrss": 219832320
+  },
+  {
+   "path": "core/eclib/xof.ec",
+   "seconds": 0.7,
+   "maxrss": 103829504
+  },
+  {
+   "path": "core/ntt/NttResidue.ec",
+   "seconds": 10.8,
+   "maxrss": 309567488
+  },
+  {
+   "path": "core/ntt/NttTree.ec",
+   "seconds": 44.3,
+   "maxrss": 656166912
+  },
+  {
+   "path": "core/stdlib/algebra/MaxBigop.eca",
+   "seconds": 1.2,
+   "maxrss": 99434496
+  },
+  {
+   "path": "core/stdlib/algebra/PolyReduceZpCentered.ec",
+   "seconds": 9.6,
+   "maxrss": 282341376
+  },
+  {
+   "path": "core/stdlib/algebra/TypeWithBot.eca",
+   "seconds": 0.5,
+   "maxrss": 80347136
+  },
+  {
+   "path": "core/stdlib/algebra/ZModPCentered.ec",
+   "seconds": 9.0,
+   "maxrss": 193990656
+  },
+  {
+   "path": "core/stdlib/datatypes/FMapExtra.ec",
+   "seconds": 1.2,
+   "maxrss": 112484352
+  },
+  {
+   "path": "core/stdlib/datatypes/Nneg.ec",
+   "seconds": 1.4,
+   "maxrss": 137449472
+  },
+  {
+   "path": "core/stdlib/structure/Periodic.ec",
+   "seconds": 1.9,
+   "maxrss": 141066240
+  },
+  {
+   "path": "core/xarrays/XArray1024.ec",
+   "seconds": 8.0,
+   "maxrss": 492605440
+  },
+  {
+   "path": "core/xarrays/XArray1088.ec",
+   "seconds": 6.3,
+   "maxrss": 439726080
+  },
+  {
+   "path": "core/xarrays/XArray1152.ec",
+   "seconds": 5.4,
+   "maxrss": 410378240
+  },
+  {
+   "path": "core/xarrays/XArray128.ec",
+   "seconds": 8.3,
+   "maxrss": 475959296
+  },
+  {
+   "path": "core/xarrays/XArray1408.ec",
+   "seconds": 5.5,
+   "maxrss": 410525696
+  },
+  {
+   "path": "core/xarrays/XArray1410.ec",
+   "seconds": 7.1,
+   "maxrss": 468582400
+  },
+  {
+   "path": "core/xarrays/XArray1536.ec",
+   "seconds": 5.3,
+   "maxrss": 410214400
+  },
+  {
+   "path": "core/xarrays/XArray1568.ec",
+   "seconds": 6.4,
+   "maxrss": 439873536
+  },
+  {
+   "path": "core/xarrays/XArray16.ec",
+   "seconds": 8.1,
+   "maxrss": 487202816
+  },
+  {
+   "path": "core/xarrays/XArray160.ec",
+   "seconds": 8.6,
+   "maxrss": 491442176
+  },
+  {
+   "path": "core/xarrays/XArray192.ec",
+   "seconds": 7.2,
+   "maxrss": 456552448
+  },
+  {
+   "path": "core/xarrays/XArray200.ec",
+   "seconds": 6.2,
+   "maxrss": 439877632
+  },
+  {
+   "path": "core/xarrays/XArray2048.ec",
+   "seconds": 5.9,
+   "maxrss": 434008064
+  },
+  {
+   "path": "core/xarrays/XArray24.ec",
+   "seconds": 6.2,
+   "maxrss": 444473344
+  },
+  {
+   "path": "core/xarrays/XArray25.ec",
+   "seconds": 6.4,
+   "maxrss": 439656448
+  },
+  {
+   "path": "core/xarrays/XArray256.ec",
+   "seconds": 10.7,
+   "maxrss": 566239232
+  },
+  {
+   "path": "core/xarrays/XArray32.ec",
+   "seconds": 7.3,
+   "maxrss": 479727616
+  },
+  {
+   "path": "core/xarrays/XArray320.ec",
+   "seconds": 7.3,
+   "maxrss": 456515584
+  },
+  {
+   "path": "core/xarrays/XArray384.ec",
+   "seconds": 7.2,
+   "maxrss": 452358144
+  },
+  {
+   "path": "core/xarrays/XArray4.ec",
+   "seconds": 7.0,
+   "maxrss": 466386944
+  },
+  {
+   "path": "core/xarrays/XArray40.ec",
+   "seconds": 5.6,
+   "maxrss": 431095808
+  },
+  {
+   "path": "core/xarrays/XArray416.ec",
+   "seconds": 7.1,
+   "maxrss": 482902016
+  },
+  {
+   "path": "core/xarrays/XArray48.ec",
+   "seconds": 7.0,
+   "maxrss": 472412160
+  },
+  {
+   "path": "core/xarrays/XArray5.ec",
+   "seconds": 5.4,
+   "maxrss": 419778560
+  },
+  {
+   "path": "core/xarrays/XArray512.ec",
+   "seconds": 7.4,
+   "maxrss": 490856448
+  },
+  {
+   "path": "core/xarrays/XArray56.ec",
+   "seconds": 6.1,
+   "maxrss": 434073600
+  },
+  {
+   "path": "core/xarrays/XArray576.ec",
+   "seconds": 6.8,
+   "maxrss": 456683520
+  },
+  {
+   "path": "core/xarrays/XArray6.ec",
+   "seconds": 5.3,
+   "maxrss": 410382336
+  },
+  {
+   "path": "core/xarrays/XArray640.ec",
+   "seconds": 7.5,
+   "maxrss": 474079232
+  },
+  {
+   "path": "core/xarrays/XArray7.ec",
+   "seconds": 5.4,
+   "maxrss": 410324992
+  },
+  {
+   "path": "core/xarrays/XArray768.ec",
+   "seconds": 8.4,
+   "maxrss": 502673408
+  },
+  {
+   "path": "core/xarrays/XArray7680.ec",
+   "seconds": 5.1,
+   "maxrss": 405401600
+  },
+  {
+   "path": "core/xarrays/XArray8.ec",
+   "seconds": 6.4,
+   "maxrss": 449449984
+  },
+  {
+   "path": "core/xarrays/XArray96.ec",
+   "seconds": 7.1,
+   "maxrss": 456515584
+  },
+  {
+   "path": "core/xarrays/XArray960.ec",
+   "seconds": 7.4,
+   "maxrss": 468639744
+  },
+  {
+   "path": "core/xwords/XWord10.ec",
+   "seconds": 5.6,
+   "maxrss": 457723904
+  },
+  {
+   "path": "core/xwords/XWord11.ec",
+   "seconds": 5.6,
+   "maxrss": 457506816
+  },
+  {
+   "path": "core/xwords/XWord12.ec",
+   "seconds": 5.5,
+   "maxrss": 444739584
+  },
+  {
+   "path": "core/xwords/XWord128.ec",
+   "seconds": 5.7,
+   "maxrss": 404090880
+  },
+  {
+   "path": "core/xwords/XWord13.ec",
+   "seconds": 5.2,
+   "maxrss": 439734272
+  },
+  {
+   "path": "core/xwords/XWord18.ec",
+   "seconds": 5.3,
+   "maxrss": 439603200
+  },
+  {
+   "path": "core/xwords/XWord20.ec",
+   "seconds": 5.2,
+   "maxrss": 439906304
+  },
+  {
+   "path": "core/xwords/XWord256.ec",
+   "seconds": 5.7,
+   "maxrss": 412237824
+  },
+  {
+   "path": "core/xwords/XWord3.ec",
+   "seconds": 5.4,
+   "maxrss": 439746560
+  },
+  {
+   "path": "core/xwords/XWord4.ec",
+   "seconds": 5.5,
+   "maxrss": 439644160
+  },
+  {
+   "path": "core/xwords/XWord5.ec",
+   "seconds": 5.4,
+   "maxrss": 439812096
+  },
+  {
+   "path": "core/xwords/XWord512.ec",
+   "seconds": 7.4,
+   "maxrss": 509943808
+  },
+  {
+   "path": "core/xwords/XWord6.ec",
+   "seconds": 5.4,
+   "maxrss": 439840768
+  },
+  {
+   "path": "core/xwords/XWord64.ec",
+   "seconds": 5.3,
+   "maxrss": 403955712
+  },
+  {
+   "path": "fips202/avx2/JKCP_avx2x4.ec",
+   "seconds": 11.5,
+   "maxrss": 783409152
+  },
+  {
+   "path": "fips202/avx2/common/Avx2_extra.ec",
+   "seconds": 4.4,
+   "maxrss": 402911232
+  },
+  {
+   "path": "fips202/avx2/common/Keccak1600_avx2.ec",
+   "seconds": 9.9,
+   "maxrss": 908529664
+  },
+  {
+   "path": "fips202/avx2/common/Keccak1600_avx2x4.ec",
+   "seconds": 11.7,
+   "maxrss": 816672768
+  },
+  {
+   "path": "fips202/avx2/common/Keccak1600_fixedsizes_avx2.ec",
+   "seconds": 131.0,
+   "maxrss": 2775330816
+  },
+  {
+   "path": "fips202/avx2/common/Keccak1600_fixedsizes_avx2x4.ec",
+   "seconds": 178.9,
+   "maxrss": 1679634432
+  },
+  {
+   "path": "fips202/avx2/common/Keccak1600_updstate_avx2x4.ec",
+   "seconds": 214.6,
+   "maxrss": 1608343552
+  },
+  {
+   "path": "fips202/avx2/common/Keccakf1600_avx2.ec",
+   "seconds": 23.0,
+   "maxrss": 932413440
+  },
+  {
+   "path": "fips202/avx2/common/Keccakf1600_avx2x4.ec",
+   "seconds": 6.2,
+   "maxrss": 589504512
+  },
+  {
+   "path": "fips202/avx2/common/Keccakf1600_avx2x4_alt.ec",
+   "seconds": 127.2,
+   "maxrss": 2531880960
+  },
+  {
+   "path": "fips202/avx2/common/Keccakf1600_avx2x4_nat.ec",
+   "seconds": 50.9,
+   "maxrss": 1103581184
+  },
+  {
+   "path": "fips202/avx2/common/Keccakf1600_avx2x4_ref.ec",
+   "seconds": 19.9,
+   "maxrss": 1085382656
+  },
+  {
+   "path": "fips202/avx2/common/kck_abs_bindings.ec",
+   "seconds": 13.0,
+   "maxrss": 424157184
+  },
+  {
+   "path": "fips202/avx2/common/kck_bindings.ec",
+   "seconds": 42.0,
+   "maxrss": 537018368
+  },
+  {
+   "path": "fips202/common/Keccak1600_statebytes.ec",
+   "seconds": 10.3,
+   "maxrss": 414224384
+  },
+  {
+   "path": "fips202/common/Keccak1600_subreadwrite.ec",
+   "seconds": 215.2,
+   "maxrss": 2428751872
+  },
+  {
+   "path": "fips202/common/Keccak1600_updstate.ec",
+   "seconds": 18.2,
+   "maxrss": 637718528
+  },
+  {
+   "path": "fips202/common/Keccak1600_updstate_finish.ec",
+   "seconds": 48.2,
+   "maxrss": 651825152
+  },
+  {
+   "path": "fips202/common/keccak_bindings.ec",
+   "seconds": 16.9,
+   "maxrss": 347471872
+  },
+  {
+   "path": "fips202/extracted/Keccak1600_fixedsizes_avx2_checkXtr.ec",
+   "seconds": 13.3,
+   "maxrss": 775827456
+  },
+  {
+   "path": "fips202/extracted/Keccak1600_fixedsizes_avx2x4_checkXtr.ec",
+   "seconds": 12.4,
+   "maxrss": 807370752
+  },
+  {
+   "path": "fips202/extracted/Keccak1600_fixedsizes_ref_checkXtr.ec",
+   "seconds": 11.7,
+   "maxrss": 785924096
+  },
+  {
+   "path": "fips202/extracted/Keccak1600_subreadwrite_checkXtr.ec",
+   "seconds": 7.7,
+   "maxrss": 583229440
+  },
+  {
+   "path": "fips202/extracted/Keccak1600_updstate_avx2x4_checkXtr.ec",
+   "seconds": 12.3,
+   "maxrss": 839413760
+  },
+  {
+   "path": "fips202/extracted/Keccak1600_updstate_ref_checkXtr.ec",
+   "seconds": 22.0,
+   "maxrss": 884404224
+  },
+  {
+   "path": "fips202/ref/JKCP.ec",
+   "seconds": 13.0,
+   "maxrss": 775245824
+  },
+  {
+   "path": "fips202/ref/common/Keccak1600_fixedsizes_ref.ec",
+   "seconds": 104.8,
+   "maxrss": 1821884416
+  },
+  {
+   "path": "fips202/ref/common/Keccak1600_ref.ec",
+   "seconds": 5.0,
+   "maxrss": 422133760
+  },
+  {
+   "path": "fips202/ref/common/Keccak1600_updstate_ref.ec",
+   "seconds": 111.7,
+   "maxrss": 1504006144
+  },
+  {
+   "path": "fips202/ref/common/Keccakf1600.ec",
+   "seconds": 8.3,
+   "maxrss": 801529856
+  },
+  {
+   "path": "fips202/ref/common/Keccakf1600_basic.ec",
+   "seconds": 15.7,
+   "maxrss": 666992640
+  },
+  {
+   "path": "fips202/ref/common/Keccakf1600_opt.ec",
+   "seconds": 370.5,
+   "maxrss": 2428399616
+  },
+  {
+   "path": "fips202/ref/common/Keccakf1600_ref.ec",
+   "seconds": 10.8,
+   "maxrss": 741900288
+  },
+  {
+   "path": "fips202/spec/FIPS202_Keccakf1600.ec",
+   "seconds": 1.8,
+   "maxrss": 215830528
+  },
+  {
+   "path": "fips202/spec/FIPS202_SHA3.ec",
+   "seconds": 1.9,
+   "maxrss": 214110208
+  },
+  {
+   "path": "fips202/spec/Keccak1600_arrays.ec",
+   "seconds": 1.7,
+   "maxrss": 208596992
+  },
+  {
+   "path": "fips202/spec/properties/FIPS202_SHA3_Spec.ec",
+   "seconds": 6.5,
+   "maxrss": 320749568
+  },
+  {
+   "path": "fips202/spec/properties/Keccak1600_Orbit.ec",
+   "seconds": 8.6,
+   "maxrss": 458514432
+  },
+  {
+   "path": "fips202/spec/properties/Keccak1600_Spec.ec",
+   "seconds": 20.9,
+   "maxrss": 426471424
+  },
+  {
+   "path": "fips202/spec/properties/Keccakf1600_Perm.ec",
+   "seconds": 8.0,
+   "maxrss": 479440896
+  },
+  {
+   "path": "fips202/spec/properties/Keccakf1600_Spec.ec",
+   "seconds": 12.9,
+   "maxrss": 396468224
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/44/correctness44.ec",
+   "seconds": 86.2,
+   "maxrss": 3812020224
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/44/instances44.ec",
+   "seconds": 91.6,
+   "maxrss": 4152455168
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/65/correctness65.ec",
+   "seconds": 60.9,
+   "maxrss": 3774783488
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/65/instances65.ec",
+   "seconds": 65.2,
+   "maxrss": 4127145984
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/87/correctness87.ec",
+   "seconds": 101.8,
+   "maxrss": 3821158400
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/87/instances87.ec",
+   "seconds": 106.9,
+   "maxrss": 4160671744
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/AexpandT.ec",
+   "seconds": 72.2,
+   "maxrss": 1818910720
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/BaseT.ec",
+   "seconds": 11.1,
+   "maxrss": 871878656
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ChallengeT.ec",
+   "seconds": 49.7,
+   "maxrss": 1766121472
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ColumnVectorT.ec",
+   "seconds": 43.5,
+   "maxrss": 1581015040
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/CommitmentT.ec",
+   "seconds": 16.6,
+   "maxrss": 968531968
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/CommonInvertNttT.ec",
+   "seconds": 17.9,
+   "maxrss": 1548070912
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/CommonModularT.ec",
+   "seconds": 16.2,
+   "maxrss": 1081081856
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/CommonNttT.ec",
+   "seconds": 16.4,
+   "maxrss": 1458503680
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/CommonReduceT.ec",
+   "seconds": 15.9,
+   "maxrss": 1086820352
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/CommonRoundingT.ec",
+   "seconds": 27.6,
+   "maxrss": 1565102080
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ErrorPolynomialT.ec",
+   "seconds": 12.2,
+   "maxrss": 903565312
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ErrorSamplerT.ec",
+   "seconds": 88.4,
+   "maxrss": 3294457856
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ErrorVectorsT.ec",
+   "seconds": 32.1,
+   "maxrss": 1285246976
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Eta2T.ec",
+   "seconds": 49.8,
+   "maxrss": 2205212672
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Eta4T.ec",
+   "seconds": 31.2,
+   "maxrss": 1392607232
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Gamma1Bits18T.ec",
+   "seconds": 32.8,
+   "maxrss": 1576460288
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Gamma1Bits20T.ec",
+   "seconds": 33.8,
+   "maxrss": 1598976000
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Gamma1T.ec",
+   "seconds": 26.6,
+   "maxrss": 1005543424
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/HashingT.ec",
+   "seconds": 34.7,
+   "maxrss": 1803247616
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/KeygenT.ec",
+   "seconds": 71.1,
+   "maxrss": 2579210240
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/LayoutT.ec",
+   "seconds": 3.3,
+   "maxrss": 225406976
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/MaskT.ec",
+   "seconds": 40.6,
+   "maxrss": 1861677056
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/MatrixAT.ec",
+   "seconds": 29.7,
+   "maxrss": 1790377984
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Mldsa44I.ec",
+   "seconds": 14.0,
+   "maxrss": 1089077248
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Mldsa65I.ec",
+   "seconds": 13.9,
+   "maxrss": 1091608576
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/Mldsa87I.ec",
+   "seconds": 13.9,
+   "maxrss": 1097555968
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/MldsaConstants.ec",
+   "seconds": 2.0,
+   "maxrss": 238489600
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/MldsaT.ec",
+   "seconds": 5.1,
+   "maxrss": 408657920
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/PolynomialT.ec",
+   "seconds": 46.6,
+   "maxrss": 2596786176
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/PreludeT.ec",
+   "seconds": 16.3,
+   "maxrss": 1014427648
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ReduceCheckT.ec",
+   "seconds": 303.3,
+   "maxrss": 5851582464
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/RoundingT.ec",
+   "seconds": 296.7,
+   "maxrss": 8760147968
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/RowVectorT.ec",
+   "seconds": 41.5,
+   "maxrss": 1775710208
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/S1T.ec",
+   "seconds": 26.7,
+   "maxrss": 1022455808
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/S2T.ec",
+   "seconds": 26.2,
+   "maxrss": 1029308416
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/SignNormChecksT.ec",
+   "seconds": 88.7,
+   "maxrss": 2044993536
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/SignT.ec",
+   "seconds": 143.5,
+   "maxrss": 3758530560
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/SignatureT.ec",
+   "seconds": 65.0,
+   "maxrss": 1279868928
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/SparseT.ec",
+   "seconds": 52.6,
+   "maxrss": 1176047616
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/T0T.ec",
+   "seconds": 39.1,
+   "maxrss": 1505714176
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/T1T.ec",
+   "seconds": 26.9,
+   "maxrss": 1488400384
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/VerifyT.ec",
+   "seconds": 73.8,
+   "maxrss": 2759528448
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/W1Bits4T.ec",
+   "seconds": 18.7,
+   "maxrss": 1171894272
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/W1Bits6T.ec",
+   "seconds": 21.3,
+   "maxrss": 1318715392
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/avx2red.ec",
+   "seconds": 18.6,
+   "maxrss": 1065545728
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/fnttcorrect.ec",
+   "seconds": 41.2,
+   "maxrss": 940560384
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/inttalg.ec",
+   "seconds": 8.4,
+   "maxrss": 587571200
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/inttcorrect.ec",
+   "seconds": 40.3,
+   "maxrss": 929427456
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/nttlink.ec",
+   "seconds": 11.5,
+   "maxrss": 833703936
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/nttlogspec.ec",
+   "seconds": 1.1,
+   "maxrss": 157184000
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/nttqinv.ec",
+   "seconds": 59.2,
+   "maxrss": 1536765952
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/nttspec.ec",
+   "seconds": 13.3,
+   "maxrss": 577175552
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/nttvec.ec",
+   "seconds": 82.4,
+   "maxrss": 4672323584
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/nttzetas.ec",
+   "seconds": 6.3,
+   "maxrss": 612777984
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/ntt/pwmulcorrect.ec",
+   "seconds": 11.5,
+   "maxrss": 759537664
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/polyslices.ec",
+   "seconds": 5.6,
+   "maxrss": 499576832
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/sample/compaction.ec",
+   "seconds": 40.4,
+   "maxrss": 2144456704
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/sample/prefixarray.ec",
+   "seconds": 2.2,
+   "maxrss": 193273856
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/sample/sha3x4.ec",
+   "seconds": 34.7,
+   "maxrss": 1436450816
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/sample/w8pack.ec",
+   "seconds": 2.0,
+   "maxrss": 208621568
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/sample/warraypack.ec",
+   "seconds": 2.2,
+   "maxrss": 244449280
+  },
+  {
+   "path": "mldsa/avx2/sct/correctness/common/vmov.ec",
+   "seconds": 2.8,
+   "maxrss": 243998720
+  },
+  {
+   "path": "mldsa/avx2/sct/safety/44/safety44.ec",
+   "seconds": 173.0,
+   "maxrss": 2162597888
+  },
+  {
+   "path": "mldsa/avx2/sct/safety/65/safety65.ec",
+   "seconds": 183.0,
+   "maxrss": 2254901248
+  },
+  {
+   "path": "mldsa/avx2/sct/safety/87/safety87.ec",
+   "seconds": 190.8,
+   "maxrss": 2663403520
+  },
+  {
+   "path": "mldsa/avx2/sct/safety/common/ChallengeSafety.ec",
+   "seconds": 4.4,
+   "maxrss": 304254976
+  },
+  {
+   "path": "mldsa/eclib/ArrayExtra.ec",
+   "seconds": 1.9,
+   "maxrss": 168132608
+  },
+  {
+   "path": "mldsa/eclib/CoreUtils.ec",
+   "seconds": 0.4,
+   "maxrss": 80543744
+  },
+  {
+   "path": "mldsa/eclib/JArrayExtra.ec",
+   "seconds": 2.0,
+   "maxrss": 198811648
+  },
+  {
+   "path": "mldsa/eclib/JWordExtra.ec",
+   "seconds": 4.1,
+   "maxrss": 296042496
+  },
+  {
+   "path": "mldsa/eclib/ListExtra.ec",
+   "seconds": 1.0,
+   "maxrss": 100073472
+  },
+  {
+   "path": "mldsa/eclib/bindings.ec",
+   "seconds": 5.0,
+   "maxrss": 425168896
+  },
+  {
+   "path": "mldsa/security/ChallengeFiber.eca",
+   "seconds": 24.3,
+   "maxrss": 446644224
+  },
+  {
+   "path": "mldsa/security/DParams.eca",
+   "seconds": 0.8,
+   "maxrss": 132734976
+  },
+  {
+   "path": "mldsa/security/DRing.eca",
+   "seconds": 1.8,
+   "maxrss": 191561728
+  },
+  {
+   "path": "mldsa/security/DS_ROM.ec",
+   "seconds": 1.3,
+   "maxrss": 166666240
+  },
+  {
+   "path": "mldsa/security/DVect.eca",
+   "seconds": 7.1,
+   "maxrss": 283717632
+  },
+  {
+   "path": "mldsa/security/DigitalSignaturesLeakageRO.eca",
+   "seconds": 1.2,
+   "maxrss": 159596544
+  },
+  {
+   "path": "mldsa/security/ExpandAEquiv.eca",
+   "seconds": 15.4,
+   "maxrss": 578461696
+  },
+  {
+   "path": "mldsa/security/FSa_CMAtoKOA.eca",
+   "seconds": 8.3,
+   "maxrss": 433156096
+  },
+  {
+   "path": "mldsa/security/FSa_CRtoGen.eca",
+   "seconds": 2.4,
+   "maxrss": 264048640
+  },
+  {
+   "path": "mldsa/security/FSabort.eca",
+   "seconds": 1.6,
+   "maxrss": 170557440
+  },
+  {
+   "path": "mldsa/security/IDSabort.ec",
+   "seconds": 1.1,
+   "maxrss": 145551360
+  },
+  {
+   "path": "mldsa/security/MLDSAProof.ec",
+   "seconds": 10.1,
+   "maxrss": 628051968
+  },
+  {
+   "path": "mldsa/security/MLDSAProof_Collisions.ec",
+   "seconds": 29.6,
+   "maxrss": 1221316608
+  },
+  {
+   "path": "mldsa/security/MLDSAProof_ExpandA.ec",
+   "seconds": 20.1,
+   "maxrss": 867516416
+  },
+  {
+   "path": "mldsa/security/MLDSAProof_Games.ec",
+   "seconds": 11.2,
+   "maxrss": 877993984
+  },
+  {
+   "path": "mldsa/security/MLDSAProof_Reduction.ec",
+   "seconds": 29.6,
+   "maxrss": 1384648704
+  },
+  {
+   "path": "mldsa/security/MLDSATarget.ec",
+   "seconds": 3.6,
+   "maxrss": 288157696
+  },
+  {
+   "path": "mldsa/security/RejectionRO.ec",
+   "seconds": 8.5,
+   "maxrss": 302764032
+  },
+  {
+   "path": "mldsa/security/ReprogHybrid.eca",
+   "seconds": 23.3,
+   "maxrss": 410247168
+  },
+  {
+   "path": "mldsa/security/SampleInBallDefs.eca",
+   "seconds": 3.9,
+   "maxrss": 320585728
+  },
+  {
+   "path": "mldsa/security/SampleInBallEquiv.eca",
+   "seconds": 22.7,
+   "maxrss": 487854080
+  },
+  {
+   "path": "mldsa/security/SimplifiedScheme.ec",
+   "seconds": 61.4,
+   "maxrss": 882966528
+  },
+  {
+   "path": "mldsa/security/TableCollision.eca",
+   "seconds": 1.9,
+   "maxrss": 206807040
+  },
+  {
+   "path": "mldsa/security/utils/AbstractSampling.eca",
+   "seconds": 3.3,
+   "maxrss": 240128000
+  },
+  {
+   "path": "mldsa/security/utils/Byte.ec",
+   "seconds": 2.3,
+   "maxrss": 212299776
+  },
+  {
+   "path": "mldsa/security/utils/DigitalSignaturesLeakage.eca",
+   "seconds": 0.5,
+   "maxrss": 94728192
+  },
+  {
+   "path": "mldsa/security/utils/DistrExtras.ec",
+   "seconds": 2.7,
+   "maxrss": 243294208
+  },
+  {
+   "path": "mldsa/security/utils/FoldlO.ec",
+   "seconds": 0.5,
+   "maxrss": 94703616
+  },
+  {
+   "path": "mldsa/security/utils/FreshCollision.eca",
+   "seconds": 2.4,
+   "maxrss": 176898048
+  },
+  {
+   "path": "mldsa/security/utils/Geometric.ec",
+   "seconds": 5.0,
+   "maxrss": 216145920
+  },
+  {
+   "path": "mldsa/security/utils/Leakage.ec",
+   "seconds": 0.5,
+   "maxrss": 94801920
+  },
+  {
+   "path": "mldsa/security/utils/MLWE.eca",
+   "seconds": 1.4,
+   "maxrss": 165490688
+  },
+  {
+   "path": "mldsa/security/utils/MatPlus.eca",
+   "seconds": 1.7,
+   "maxrss": 168599552
+  },
+  {
+   "path": "mldsa/security/utils/Nat.ec",
+   "seconds": 8.1,
+   "maxrss": 144523264
+  },
+  {
+   "path": "mldsa/security/utils/PlugAndPrayGlob.eca",
+   "seconds": 1.2,
+   "maxrss": 155000832
+  },
+  {
+   "path": "mldsa/security/utils/SelfTargetMSIS.eca",
+   "seconds": 1.6,
+   "maxrss": 183410688
+  },
+  {
+   "path": "mldsa/security/utils/SelfTargetMSISLeakage.eca",
+   "seconds": 2.1,
+   "maxrss": 271945728
+  },
+  {
+   "path": "mldsa/security/utils/Supplementary.ec",
+   "seconds": 0.5,
+   "maxrss": 81276928
+  },
+  {
+   "path": "mldsa/spec/Conversion.ec",
+   "seconds": 12.0,
+   "maxrss": 562688000
+  },
+  {
+   "path": "mldsa/spec/Decompose.ec",
+   "seconds": 10.8,
+   "maxrss": 562987008
+  },
+  {
+   "path": "mldsa/spec/GFq.ec",
+   "seconds": 4.7,
+   "maxrss": 442580992
+  },
+  {
+   "path": "mldsa/spec/MLDSA.ec",
+   "seconds": 15.4,
+   "maxrss": 1082839040
+  },
+  {
+   "path": "mldsa/spec/MLDSA_W32_Rep.ec",
+   "seconds": 5.5,
+   "maxrss": 479158272
+  },
+  {
+   "path": "mldsa/spec/MLDSA_W32_Vec.ec",
+   "seconds": 8.0,
+   "maxrss": 544149504
+  },
+  {
+   "path": "mldsa/spec/Parameters.ec",
+   "seconds": 2.9,
+   "maxrss": 231976960
+  },
+  {
+   "path": "mldsa/spec/Rq.ec",
+   "seconds": 10.5,
+   "maxrss": 657178624
+  },
+  {
+   "path": "mldsa/spec/Sampling.ec",
+   "seconds": 70.6,
+   "maxrss": 915259392
+  },
+  {
+   "path": "mldsa/spec/Serialization.ec",
+   "seconds": 21.9,
+   "maxrss": 661016576
+  },
+  {
+   "path": "mldsa/spec/Spec44.ec",
+   "seconds": 8.7,
+   "maxrss": 715190272
+  },
+  {
+   "path": "mldsa/spec/Spec65.ec",
+   "seconds": 8.7,
+   "maxrss": 715325440
+  },
+  {
+   "path": "mldsa/spec/Spec87.ec",
+   "seconds": 8.9,
+   "maxrss": 715395072
+  },
+  {
+   "path": "mldsa/spec/Symmetric.ec",
+   "seconds": 5.7,
+   "maxrss": 451760128
+  },
+  {
+   "path": "mldsa/spec/VecMat.ec",
+   "seconds": 84.8,
+   "maxrss": 1180327936
+  },
+  {
+   "path": "mldsa/spec/properties/ConcreteDRing.ec",
+   "seconds": 7.3,
+   "maxrss": 494649344
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSATargetFIPS.ec",
+   "seconds": 22.8,
+   "maxrss": 1495752704
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ExpandS.ec",
+   "seconds": 15.6,
+   "maxrss": 963723264
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_RO.ec",
+   "seconds": 31.3,
+   "maxrss": 1557020672
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep.ec",
+   "seconds": 21.1,
+   "maxrss": 1389203456
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop1.ec",
+   "seconds": 32.9,
+   "maxrss": 1689894912
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop10.ec",
+   "seconds": 43.2,
+   "maxrss": 2310795264
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop11.ec",
+   "seconds": 50.4,
+   "maxrss": 2752331776
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop12.ec",
+   "seconds": 54.0,
+   "maxrss": 3031650304
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop13.ec",
+   "seconds": 83.6,
+   "maxrss": 4621058048
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop14.ec",
+   "seconds": 59.5,
+   "maxrss": 2882641920
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop15.ec",
+   "seconds": 57.7,
+   "maxrss": 2746433536
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop16.ec",
+   "seconds": 61.8,
+   "maxrss": 3094597632
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop17.ec",
+   "seconds": 67.7,
+   "maxrss": 3436302336
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop18.ec",
+   "seconds": 61.4,
+   "maxrss": 2759405568
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop2.ec",
+   "seconds": 48.4,
+   "maxrss": 2670051328
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop3.ec",
+   "seconds": 44.2,
+   "maxrss": 2306985984
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop4.ec",
+   "seconds": 59.9,
+   "maxrss": 2708406272
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop5.ec",
+   "seconds": 62.3,
+   "maxrss": 3239378944
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop6.ec",
+   "seconds": 38.5,
+   "maxrss": 2549280768
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop7.ec",
+   "seconds": 52.9,
+   "maxrss": 2681077760
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop8.ec",
+   "seconds": 48.0,
+   "maxrss": 2519306240
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_ROSep_Hop9.ec",
+   "seconds": 41.4,
+   "maxrss": 2299367424
+  },
+  {
+   "path": "mldsa/spec/properties/MLDSA_Security.ec",
+   "seconds": 72.6,
+   "maxrss": 3509551104
+  },
+  {
+   "path": "mldsa/spec/properties/Security44.ec",
+   "seconds": 69.8,
+   "maxrss": 3001466880
+  },
+  {
+   "path": "mldsa/spec/properties/Security65.ec",
+   "seconds": 71.2,
+   "maxrss": 3001380864
+  },
+  {
+   "path": "mldsa/spec/properties/Security87.ec",
+   "seconds": 73.3,
+   "maxrss": 3005829120
+  },
+  {
+   "path": "mldsa/spec/properties/ZqRounding.eca",
+   "seconds": 54.1,
+   "maxrss": 901386240
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/Base1024.ec",
+   "seconds": 19.6,
+   "maxrss": 1040273408
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/Jkem1024I.ec",
+   "seconds": 18.3,
+   "maxrss": 1003597824
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/MLKEM_compress_avx2_1024.ec",
+   "seconds": 240.8,
+   "maxrss": 9919938560
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/Prelude1024.ec",
+   "seconds": 21.6,
+   "maxrss": 1095168000
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/circuit_sem_1024.ec",
+   "seconds": 50.9,
+   "maxrss": 1372192768
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/correctness1024.ec",
+   "seconds": 92.2,
+   "maxrss": 3607080960
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/1024/instances1024.ec",
+   "seconds": 76.7,
+   "maxrss": 3180011520
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/Base512.ec",
+   "seconds": 14.6,
+   "maxrss": 1036042240
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/Jkem512I.ec",
+   "seconds": 13.1,
+   "maxrss": 998522880
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/MLKEM_compress_avx2_512.ec",
+   "seconds": 138.3,
+   "maxrss": 8048144384
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/Prelude512.ec",
+   "seconds": 16.1,
+   "maxrss": 1095421952
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/cbd3_avx2_512.ec",
+   "seconds": 15.6,
+   "maxrss": 1153028096
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/circuit_sem_512.ec",
+   "seconds": 36.3,
+   "maxrss": 1391058944
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/correctness512.ec",
+   "seconds": 68.6,
+   "maxrss": 3702214656
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/512/instances512.ec",
+   "seconds": 57.9,
+   "maxrss": 3178983424
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/Base768.ec",
+   "seconds": 15.5,
+   "maxrss": 1049534464
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/Jkem768I.ec",
+   "seconds": 13.9,
+   "maxrss": 1010515968
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/MLKEM_compress_avx2_768.ec",
+   "seconds": 175.6,
+   "maxrss": 9482395648
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/Prelude768.ec",
+   "seconds": 15.7,
+   "maxrss": 1091936256
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/circuit_sem_768.ec",
+   "seconds": 39.2,
+   "maxrss": 1386885120
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/correctness768.ec",
+   "seconds": 70.8,
+   "maxrss": 3637366784
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/768/instances768.ec",
+   "seconds": 57.0,
+   "maxrss": 3187142656
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/BaseT.ec",
+   "seconds": 13.2,
+   "maxrss": 845107200
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/Fq.ec",
+   "seconds": 14.6,
+   "maxrss": 738304000
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/Fq_avx2T.ec",
+   "seconds": 60.1,
+   "maxrss": 1872924672
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/JkemConstants.ec",
+   "seconds": 2.5,
+   "maxrss": 244555776
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/JkemT.ec",
+   "seconds": 6.4,
+   "maxrss": 404168704
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/LayoutT.ec",
+   "seconds": 3.1,
+   "maxrss": 221327360
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_InnerPKE_avx2T.ec",
+   "seconds": 141.2,
+   "maxrss": 3322261504
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_KEM_avx2T.ec",
+   "seconds": 85.9,
+   "maxrss": 3142901760
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_PolyVec_avx2T.ec",
+   "seconds": 28.9,
+   "maxrss": 1306292224
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_PolyVec_avx2_circuitT.ec",
+   "seconds": 44.7,
+   "maxrss": 2011848704
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_Poly_avx2T.ec",
+   "seconds": 42.5,
+   "maxrss": 1856671744
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_Poly_avx2_circuitT.ec",
+   "seconds": 36.3,
+   "maxrss": 2359623680
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_basemul_avx2T.ec",
+   "seconds": 46.4,
+   "maxrss": 1607696384
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_compress_avx2T.ec",
+   "seconds": 14.4,
+   "maxrss": 940433408
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_genmatrix_avx2T.ec",
+   "seconds": 150.4,
+   "maxrss": 5031632896
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_getnoise_avx2T.ec",
+   "seconds": 57.4,
+   "maxrss": 2235150336
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_invntt_avx2T.ec",
+   "seconds": 93.1,
+   "maxrss": 1711480832
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_invntt_levelsT.ec",
+   "seconds": 38.1,
+   "maxrss": 1587933184
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_keccak_avx2T.ec",
+   "seconds": 99.1,
+   "maxrss": 1452593152
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_ntt_avx2T.ec",
+   "seconds": 125.3,
+   "maxrss": 2485809152
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_ntt_levelsT.ec",
+   "seconds": 52.1,
+   "maxrss": 2107531264
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/MLKEM_sampler_avx2T.ec",
+   "seconds": 55.3,
+   "maxrss": 1629454336
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/Mlkem_filters_bridgeT.ec",
+   "seconds": 89.6,
+   "maxrss": 1245003776
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/NTT_avx2T.ec",
+   "seconds": 31.5,
+   "maxrss": 1348726784
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/NTT_avx2_polyT.ec",
+   "seconds": 44.1,
+   "maxrss": 1749262336
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/PreludeT.ec",
+   "seconds": 23.8,
+   "maxrss": 1186787328
+  },
+  {
+   "path": "mlkem/avx2/sct/correctness/common/circuit_semantics.ec",
+   "seconds": 20.8,
+   "maxrss": 944541696
+  },
+  {
+   "path": "mlkem/avx2/sct/safety/1024/safety1024.ec",
+   "seconds": 101.6,
+   "maxrss": 1786216448
+  },
+  {
+   "path": "mlkem/avx2/sct/safety/512/safety512.ec",
+   "seconds": 98.7,
+   "maxrss": 1770876928
+  },
+  {
+   "path": "mlkem/avx2/sct/safety/768/safety768.ec",
+   "seconds": 100.6,
+   "maxrss": 1851637760
+  },
+  {
+   "path": "mlkem/eclib/AVX2_Ops.ec",
+   "seconds": 26.6,
+   "maxrss": 759341056
+  },
+  {
+   "path": "mlkem/eclib/Fastexp.ec",
+   "seconds": 2.5,
+   "maxrss": 271204352
+  },
+  {
+   "path": "mlkem/eclib/For.ec",
+   "seconds": 2.0,
+   "maxrss": 238813184
+  },
+  {
+   "path": "mlkem/eclib/IntDiv_extra.ec",
+   "seconds": 4.5,
+   "maxrss": 282324992
+  },
+  {
+   "path": "mlkem/eclib/Jcheck.ec",
+   "seconds": 1.6,
+   "maxrss": 164634624
+  },
+  {
+   "path": "mlkem/eclib/MLKEMFCLib.ec",
+   "seconds": 40.1,
+   "maxrss": 1201635328
+  },
+  {
+   "path": "mlkem/eclib/Montgomery.ec",
+   "seconds": 13.8,
+   "maxrss": 237645824
+  },
+  {
+   "path": "mlkem/eclib/Montgomery16.ec",
+   "seconds": 20.1,
+   "maxrss": 784494592
+  },
+  {
+   "path": "mlkem/eclib/NttKem.ec",
+   "seconds": 15.1,
+   "maxrss": 741257216
+  },
+  {
+   "path": "mlkem/eclib/barrett_mlkem_general.ec",
+   "seconds": 4.3,
+   "maxrss": 270651392
+  },
+  {
+   "path": "mlkem/eclib/mlkem_bindings.ec",
+   "seconds": 5.5,
+   "maxrss": 421511168
+  },
+  {
+   "path": "mlkem/eclib/mlkem_bindings_check.ec",
+   "seconds": 5.3,
+   "maxrss": 426688512
+  },
+  {
+   "path": "mlkem/eclib/mlkem_filters.ec",
+   "seconds": 508.4,
+   "maxrss": 1393799168
+  },
+  {
+   "path": "mlkem/security/FLPRG.eca",
+   "seconds": 0.3,
+   "maxrss": 67633152
+  },
+  {
+   "path": "mlkem/security/FO_MLKEM.ec",
+   "seconds": 20.6,
+   "maxrss": 501809152
+  },
+  {
+   "path": "mlkem/security/FO_TT.ec",
+   "seconds": 49.9,
+   "maxrss": 496328704
+  },
+  {
+   "path": "mlkem/security/FO_UU.ec",
+   "seconds": 44.2,
+   "maxrss": 470220800
+  },
+  {
+   "path": "mlkem/security/KEM_ROM.ec",
+   "seconds": 2.2,
+   "maxrss": 178507776
+  },
+  {
+   "path": "mlkem/security/MLWE.ec",
+   "seconds": 13.5,
+   "maxrss": 322043904
+  },
+  {
+   "path": "mlkem/security/MLWE_PKE.ec",
+   "seconds": 18.0,
+   "maxrss": 388247552
+  },
+  {
+   "path": "mlkem/security/MLWE_PKE_Basic.ec",
+   "seconds": 7.3,
+   "maxrss": 352702464
+  },
+  {
+   "path": "mlkem/security/MLWE_PKE_Hash.ec",
+   "seconds": 30.6,
+   "maxrss": 620093440
+  },
+  {
+   "path": "mlkem/security/PKE_ROM.ec",
+   "seconds": 4.1,
+   "maxrss": 227332096
+  },
+  {
+   "path": "mlkem/spec/GFq.ec",
+   "seconds": 1.5,
+   "maxrss": 170647552
+  },
+  {
+   "path": "mlkem/spec/KPKE.ec",
+   "seconds": 4.6,
+   "maxrss": 370827264
+  },
+  {
+   "path": "mlkem/spec/MLKEM.ec",
+   "seconds": 5.3,
+   "maxrss": 381698048
+  },
+  {
+   "path": "mlkem/spec/Parameters.ec",
+   "seconds": 1.5,
+   "maxrss": 136368128
+  },
+  {
+   "path": "mlkem/spec/Rq.ec",
+   "seconds": 7.2,
+   "maxrss": 295190528
+  },
+  {
+   "path": "mlkem/spec/Sampling.ec",
+   "seconds": 4.9,
+   "maxrss": 364916736
+  },
+  {
+   "path": "mlkem/spec/Serialization.ec",
+   "seconds": 4.4,
+   "maxrss": 298074112
+  },
+  {
+   "path": "mlkem/spec/Spec1024.ec",
+   "seconds": 8.8,
+   "maxrss": 662192128
+  },
+  {
+   "path": "mlkem/spec/Spec512.ec",
+   "seconds": 8.5,
+   "maxrss": 662212608
+  },
+  {
+   "path": "mlkem/spec/Spec768.ec",
+   "seconds": 8.6,
+   "maxrss": 662171648
+  },
+  {
+   "path": "mlkem/spec/Symmetric.ec",
+   "seconds": 4.4,
+   "maxrss": 362967040
+  },
+  {
+   "path": "mlkem/spec/VecMat.ec",
+   "seconds": 6.1,
+   "maxrss": 286334976
+  },
+  {
+   "path": "mlkem/spec/properties/Correctness.ec",
+   "seconds": 77.9,
+   "maxrss": 1556254720
+  },
+  {
+   "path": "mlkem/spec/properties/EncDecCorrectness.ec",
+   "seconds": 20.1,
+   "maxrss": 708362240
+  },
+  {
+   "path": "mlkem/spec/properties/InnerPKE_Op.ec",
+   "seconds": 29.3,
+   "maxrss": 744939520
+  },
+  {
+   "path": "mlkem/spec/properties/MLKEMLib.ec",
+   "seconds": 8.6,
+   "maxrss": 440426496
+  },
+  {
+   "path": "mlkem/spec/properties/MLKEMSecurity.ec",
+   "seconds": 79.1,
+   "maxrss": 1522814976
+  },
+  {
+   "path": "mlkem/spec/properties/SamplingCBD.ec",
+   "seconds": 8.1,
+   "maxrss": 522342400
+  },
+  {
+   "path": "mlkem/spec/properties/Security1024.ec",
+   "seconds": 12.7,
+   "maxrss": 816222208
+  },
+  {
+   "path": "mlkem/spec/properties/Security768.ec",
+   "seconds": 12.9,
+   "maxrss": 817360896
+  },
+  {
+   "path": "safety/fips202/avx2/Keccak1600_avx2_safety.ec",
+   "seconds": 31.7,
+   "maxrss": 597262336
+  },
+  {
+   "path": "safety/fips202/avx2x4/Keccak1600x4_safety.ec",
+   "seconds": 89.0,
+   "maxrss": 892727296
+  },
+  {
+   "path": "safety/fips202/avx2x4/Keccakf1600x4_safety.ec",
+   "seconds": 7.6,
+   "maxrss": 538431488
+  },
+  {
+   "path": "safety/fips202/common/Keccak1600_common_safety.ec",
+   "seconds": 136.8,
+   "maxrss": 1226608640
+  },
+  {
+   "path": "safety/fips202/common/Keccak1600_safety_lib.ec",
+   "seconds": 1.9,
+   "maxrss": 219037696
+  },
+  {
+   "path": "safety/fips202/extracted/Keccak1600_fixedsizes_avx2_checkXtr.ec",
+   "seconds": 10.7,
+   "maxrss": 572665856
+  },
+  {
+   "path": "safety/fips202/extracted/Keccak1600_fixedsizes_avx2x4_checkXtr.ec",
+   "seconds": 18.6,
+   "maxrss": 640155648
+  },
+  {
+   "path": "safety/fips202/extracted/Keccak1600_fixedsizes_ref_checkXtr.ec",
+   "seconds": 9.8,
+   "maxrss": 577589248
+  },
+  {
+   "path": "safety/fips202/extracted/Keccak1600_subreadwrite_checkXtr.ec",
+   "seconds": 7.4,
+   "maxrss": 557674496
+  },
+  {
+   "path": "safety/fips202/extracted/Keccak1600_updstate_avx2x4_checkXtr.ec",
+   "seconds": 19.5,
+   "maxrss": 647434240
+  },
+  {
+   "path": "safety/fips202/extracted/Keccak1600_updstate_ref_checkXtr.ec",
+   "seconds": 23.3,
+   "maxrss": 645070848
+  },
+  {
+   "path": "safety/fips202/ref/Keccak1600_safety.ec",
+   "seconds": 42.4,
+   "maxrss": 652955648
+  },
+  {
+   "path": "safety/fips202/ref/Keccakf1600_safety.ec",
+   "seconds": 9.2,
+   "maxrss": 458657792
+  }
+ ]
+}
