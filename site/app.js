@@ -978,6 +978,14 @@ function proofsMatrix(claims, sha, proofs) {
         el("td", {}, sec?.theorem ? lemma(sec.theorem) : "—"),
         el("td", {}, ...Object.entries(sec?.instances || {}).map(([set, l]) =>
           el("span", { class: "op" }, lemma(l, set))))));
+      // the corollaries of the theorem: the same statement in another game
+      for (const c of sec?.corollaries || [])
+        tb.append(el("tr", {},
+          el("td", { colspan: 3 }),
+          el("td", { colspan: 3, class: "muted", text: `↳ ${c.game}` }),
+          el("td", {}, c.theorem ? lemma(c.theorem) : "—"),
+          el("td", {}, ...Object.entries(c.instances || {}).map(([set, l]) =>
+            el("span", { class: "op" }, lemma(l, set))))));
     }
     wrap.append(el("h3", { text: "Specifications" }), el("div", { class: "tw" }, el("table", { class: "pf" },
       el("thead", {}, el("tr", {}, ...["algorithm", "standard", "specification", "security", "assumptions",
@@ -1025,6 +1033,7 @@ async function proofsCard(claims, sha, proofs) {
       "proved claim (checked by scripts/claims.py). ● checked by the proofs run of this commit, " +
       "○ no proofs run recorded for it, ✗ not checked. An operation opens its lemma (its name on hover); " +
       "a theorem is generic, its instance for a parameter set opens the clone that instantiates it; " +
+      "a line under a theorem (↳) is the same theorem in another game; " +
       "ProvSec opens the instance for the implementation's parameter set." }));
   let p = null;
   if (proofs) { try { p = await proofs(); } catch (e) { p = null; } }
