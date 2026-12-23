@@ -1,0 +1,1476 @@
+{
+ "meta": {
+  "repo": "formosa-crypto/formosa-libjade",
+  "branch": "145/merge",
+  "commit": "d561bd9332e522cea68b42b4886bba1560593af9",
+  "commit_date": "2026-12-23T09:16:45+01:00",
+  "subject": "mldsa: w1 and the hint without their vectors in sign",
+  "run_id": 51284864535,
+  "date": "2026-12-23T09:04:57Z",
+  "reps": 5,
+  "iters": 10000,
+  "runner": "bench-skylake",
+  "env": {
+   "CPU": "Intel(R) Xeon(R) CPU E3-1245 v5 @ 3.50GHz",
+   "pinned core": "7",
+   "freq governor": "performance",
+   "turbo": "off",
+   "jasminc": "Jasmin Compiler 2026.09.0",
+   "cc": "clang version 19.1.7",
+   "mlkem-native": "4d69d6b",
+   "mldsa-native": "c9999d7",
+   "pq-crystals/kyber": "4768bd3",
+   "pq-crystals/dilithium": "d35ba3f"
+  },
+  "pr": {
+   "number": 145,
+   "title": "mldsa: w1 and the hint without their vectors in sign",
+   "head_ref": "mldsa-stream-sig",
+   "base": "109acbed298381ba4a8492ab4e93e513cf97419d",
+   "merge_base": "109acbed298381ba4a8492ab4e93e513cf97419d",
+   "merge_base_date": "2026-12-23T08:16:45Z"
+  }
+ },
+ "results": [
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "jasmin",
+   "operation": "keypair",
+   "n": 5,
+   "median": 20722,
+   "min": 20712,
+   "max": 20754,
+   "p25": 20716,
+   "p75": 20730,
+   "samples": [
+    20716,
+    20730,
+    20722,
+    20712,
+    20754
+   ],
+   "stack_bytes": 9536,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "jasmin",
+   "operation": "encaps",
+   "n": 5,
+   "median": 23058,
+   "min": 23038,
+   "max": 23086,
+   "p25": 23042,
+   "p75": 23072,
+   "samples": [
+    23058,
+    23038,
+    23042,
+    23072,
+    23086
+   ],
+   "stack_bytes": 12832,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "jasmin",
+   "operation": "decaps",
+   "n": 5,
+   "median": 31072,
+   "min": 31044,
+   "max": 31102,
+   "p25": 31064,
+   "p75": 31088,
+   "samples": [
+    31088,
+    31064,
+    31044,
+    31072,
+    31102
+   ],
+   "stack_bytes": 13632,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "mlkem-native",
+   "operation": "keypair",
+   "n": 5,
+   "median": 22256,
+   "min": 22232,
+   "max": 22296,
+   "p25": 22248,
+   "p75": 22286,
+   "samples": [
+    22296,
+    22256,
+    22232,
+    22286,
+    22248
+   ],
+   "stack_bytes": 10016,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "mlkem-native",
+   "operation": "encaps",
+   "n": 5,
+   "median": 25956,
+   "min": 25894,
+   "max": 25974,
+   "p25": 25902,
+   "p75": 25964,
+   "samples": [
+    25956,
+    25974,
+    25894,
+    25964,
+    25902
+   ],
+   "stack_bytes": 12608,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "mlkem-native",
+   "operation": "decaps",
+   "n": 5,
+   "median": 34572,
+   "min": 34562,
+   "max": 34664,
+   "p25": 34570,
+   "p75": 34608,
+   "samples": [
+    34562,
+    34570,
+    34572,
+    34608,
+    34664
+   ],
+   "stack_bytes": 13792,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "pqcrystals-ref",
+   "operation": "keypair",
+   "n": 5,
+   "median": 115062,
+   "min": 115024,
+   "max": 115120,
+   "p25": 115058,
+   "p75": 115072,
+   "samples": [
+    115058,
+    115072,
+    115062,
+    115120,
+    115024
+   ],
+   "stack_bytes": 6440,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "pqcrystals-ref",
+   "operation": "encaps",
+   "n": 5,
+   "median": 145524,
+   "min": 145500,
+   "max": 145574,
+   "p25": 145510,
+   "p75": 145554,
+   "samples": [
+    145524,
+    145574,
+    145500,
+    145510,
+    145554
+   ],
+   "stack_bytes": 10968,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "pqcrystals-ref",
+   "operation": "decaps",
+   "n": 5,
+   "median": 193718,
+   "min": 193678,
+   "max": 193786,
+   "p25": 193714,
+   "p75": 193718,
+   "samples": [
+    193714,
+    193678,
+    193718,
+    193718,
+    193786
+   ],
+   "stack_bytes": 9976,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "pqcrystals",
+   "operation": "keypair",
+   "n": 5,
+   "median": 22708,
+   "min": 22450,
+   "max": 22920,
+   "p25": 22568,
+   "p75": 22784,
+   "samples": [
+    22568,
+    22708,
+    22450,
+    22920,
+    22784
+   ],
+   "stack_bytes": 9424,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "pqcrystals",
+   "operation": "encaps",
+   "n": 5,
+   "median": 24890,
+   "min": 24770,
+   "max": 24948,
+   "p25": 24796,
+   "p75": 24898,
+   "samples": [
+    24770,
+    24890,
+    24796,
+    24898,
+    24948
+   ],
+   "stack_bytes": 14000,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "backend": "pqcrystals",
+   "operation": "decaps",
+   "n": 5,
+   "median": 36028,
+   "min": 35760,
+   "max": 36104,
+   "p25": 35762,
+   "p75": 36040,
+   "samples": [
+    36104,
+    36040,
+    35760,
+    36028,
+    35762
+   ],
+   "stack_bytes": 12944,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "jasmin",
+   "operation": "keypair",
+   "n": 5,
+   "median": 35894,
+   "min": 35872,
+   "max": 35934,
+   "p25": 35886,
+   "p75": 35918,
+   "samples": [
+    35894,
+    35934,
+    35886,
+    35918,
+    35872
+   ],
+   "stack_bytes": 13856,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "jasmin",
+   "operation": "encaps",
+   "n": 5,
+   "median": 37374,
+   "min": 37314,
+   "max": 37414,
+   "p25": 37344,
+   "p75": 37390,
+   "samples": [
+    37314,
+    37374,
+    37344,
+    37414,
+    37390
+   ],
+   "stack_bytes": 18048,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "jasmin",
+   "operation": "decaps",
+   "n": 5,
+   "median": 49170,
+   "min": 49128,
+   "max": 49232,
+   "p25": 49162,
+   "p75": 49180,
+   "samples": [
+    49170,
+    49162,
+    49180,
+    49232,
+    49128
+   ],
+   "stack_bytes": 19104,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "mlkem-native",
+   "operation": "keypair",
+   "n": 5,
+   "median": 38494,
+   "min": 38476,
+   "max": 38524,
+   "p25": 38478,
+   "p75": 38510,
+   "samples": [
+    38476,
+    38510,
+    38524,
+    38478,
+    38494
+   ],
+   "stack_bytes": 15680,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "mlkem-native",
+   "operation": "encaps",
+   "n": 5,
+   "median": 41520,
+   "min": 41488,
+   "max": 41588,
+   "p25": 41510,
+   "p75": 41536,
+   "samples": [
+    41536,
+    41488,
+    41588,
+    41510,
+    41520
+   ],
+   "stack_bytes": 18208,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "mlkem-native",
+   "operation": "decaps",
+   "n": 5,
+   "median": 53978,
+   "min": 53922,
+   "max": 54124,
+   "p25": 53966,
+   "p75": 53980,
+   "samples": [
+    53978,
+    53922,
+    53980,
+    54124,
+    53966
+   ],
+   "stack_bytes": 20000,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "pqcrystals-ref",
+   "operation": "keypair",
+   "n": 5,
+   "median": 203512,
+   "min": 203478,
+   "max": 203566,
+   "p25": 203506,
+   "p75": 203514,
+   "samples": [
+    203478,
+    203514,
+    203566,
+    203512,
+    203506
+   ],
+   "stack_bytes": 10552,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "pqcrystals-ref",
+   "operation": "encaps",
+   "n": 5,
+   "median": 236638,
+   "min": 236484,
+   "max": 236734,
+   "p25": 236566,
+   "p75": 236638,
+   "samples": [
+    236638,
+    236566,
+    236484,
+    236638,
+    236734
+   ],
+   "stack_bytes": 16488,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "pqcrystals-ref",
+   "operation": "decaps",
+   "n": 5,
+   "median": 302070,
+   "min": 302032,
+   "max": 302132,
+   "p25": 302042,
+   "p75": 302090,
+   "samples": [
+    302070,
+    302090,
+    302042,
+    302032,
+    302132
+   ],
+   "stack_bytes": 14920,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "pqcrystals",
+   "operation": "keypair",
+   "n": 5,
+   "median": 38544,
+   "min": 38518,
+   "max": 38706,
+   "p25": 38530,
+   "p75": 38702,
+   "samples": [
+    38544,
+    38530,
+    38518,
+    38702,
+    38706
+   ],
+   "stack_bytes": 13744,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "pqcrystals",
+   "operation": "encaps",
+   "n": 5,
+   "median": 39066,
+   "min": 38984,
+   "max": 39846,
+   "p25": 39008,
+   "p75": 39418,
+   "samples": [
+    39418,
+    39008,
+    38984,
+    39846,
+    39066
+   ],
+   "stack_bytes": 19728,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "backend": "pqcrystals",
+   "operation": "decaps",
+   "n": 5,
+   "median": 54798,
+   "min": 54772,
+   "max": 54960,
+   "p25": 54774,
+   "p75": 54828,
+   "samples": [
+    54798,
+    54774,
+    54772,
+    54828,
+    54960
+   ],
+   "stack_bytes": 18096,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "jasmin",
+   "operation": "keypair",
+   "n": 5,
+   "median": 49838,
+   "min": 49826,
+   "max": 50068,
+   "p25": 49832,
+   "p75": 49906,
+   "samples": [
+    50068,
+    49906,
+    49832,
+    49826,
+    49838
+   ],
+   "stack_bytes": 18752,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "jasmin",
+   "operation": "encaps",
+   "n": 5,
+   "median": 53134,
+   "min": 53020,
+   "max": 53188,
+   "p25": 53080,
+   "p75": 53186,
+   "samples": [
+    53186,
+    53080,
+    53188,
+    53134,
+    53020
+   ],
+   "stack_bytes": 23840,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "jasmin",
+   "operation": "decaps",
+   "n": 5,
+   "median": 69576,
+   "min": 69478,
+   "max": 69716,
+   "p25": 69534,
+   "p75": 69590,
+   "samples": [
+    69590,
+    69478,
+    69576,
+    69534,
+    69716
+   ],
+   "stack_bytes": 25472,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "mlkem-native",
+   "operation": "keypair",
+   "n": 5,
+   "median": 53856,
+   "min": 53784,
+   "max": 53950,
+   "p25": 53840,
+   "p75": 53868,
+   "samples": [
+    53856,
+    53784,
+    53950,
+    53868,
+    53840
+   ],
+   "stack_bytes": 20224,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "mlkem-native",
+   "operation": "encaps",
+   "n": 5,
+   "median": 58868,
+   "min": 58694,
+   "max": 58942,
+   "p25": 58712,
+   "p75": 58884,
+   "samples": [
+    58942,
+    58694,
+    58884,
+    58712,
+    58868
+   ],
+   "stack_bytes": 23840,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "mlkem-native",
+   "operation": "decaps",
+   "n": 5,
+   "median": 75158,
+   "min": 75030,
+   "max": 75244,
+   "p25": 75128,
+   "p75": 75214,
+   "samples": [
+    75158,
+    75030,
+    75214,
+    75244,
+    75128
+   ],
+   "stack_bytes": 26624,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "pqcrystals-ref",
+   "operation": "keypair",
+   "n": 5,
+   "median": 314800,
+   "min": 314760,
+   "max": 314914,
+   "p25": 314778,
+   "p75": 314808,
+   "samples": [
+    314778,
+    314914,
+    314760,
+    314808,
+    314800
+   ],
+   "stack_bytes": 15672,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "pqcrystals-ref",
+   "operation": "encaps",
+   "n": 5,
+   "median": 348614,
+   "min": 348506,
+   "max": 348928,
+   "p25": 348600,
+   "p75": 348638,
+   "samples": [
+    348638,
+    348928,
+    348614,
+    348600,
+    348506
+   ],
+   "stack_bytes": 23016,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "pqcrystals-ref",
+   "operation": "decaps",
+   "n": 5,
+   "median": 430954,
+   "min": 430680,
+   "max": 431262,
+   "p25": 430700,
+   "p75": 431034,
+   "samples": [
+    430680,
+    430954,
+    431262,
+    431034,
+    430700
+   ],
+   "stack_bytes": 21032,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "pqcrystals",
+   "operation": "keypair",
+   "n": 5,
+   "median": 54296,
+   "min": 53926,
+   "max": 55262,
+   "p25": 54016,
+   "p75": 54348,
+   "samples": [
+    54016,
+    54296,
+    53926,
+    54348,
+    55262
+   ],
+   "stack_bytes": 18672,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "pqcrystals",
+   "operation": "encaps",
+   "n": 5,
+   "median": 56110,
+   "min": 56054,
+   "max": 56292,
+   "p25": 56102,
+   "p75": 56196,
+   "samples": [
+    56292,
+    56102,
+    56196,
+    56110,
+    56054
+   ],
+   "stack_bytes": 26064,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "backend": "pqcrystals",
+   "operation": "decaps",
+   "n": 5,
+   "median": 77672,
+   "min": 77310,
+   "max": 78892,
+   "p25": 77540,
+   "p75": 78278,
+   "samples": [
+    78892,
+    77672,
+    78278,
+    77310,
+    77540
+   ],
+   "stack_bytes": 24016,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "jasmin",
+   "operation": "keygen",
+   "n": 5,
+   "median": 74272,
+   "min": 74246,
+   "max": 74710,
+   "p25": 74254,
+   "p75": 74606,
+   "samples": [
+    74606,
+    74710,
+    74272,
+    74254,
+    74246
+   ],
+   "stack_bytes": 34912,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "jasmin",
+   "operation": "sign",
+   "n": 5,
+   "median": 173850,
+   "min": 173278,
+   "max": 174680,
+   "p25": 173698,
+   "p75": 173988,
+   "samples": [
+    174680,
+    173850,
+    173278,
+    173698,
+    173988
+   ],
+   "stack_bytes": 63232,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "jasmin",
+   "operation": "verify",
+   "n": 5,
+   "median": 84092,
+   "min": 83570,
+   "max": 84184,
+   "p25": 83618,
+   "p75": 84096,
+   "samples": [
+    84096,
+    84092,
+    83618,
+    83570,
+    84184
+   ],
+   "stack_bytes": 38688,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "mldsa-native",
+   "operation": "keygen",
+   "n": 5,
+   "median": 84058,
+   "min": 83930,
+   "max": 84728,
+   "p25": 84002,
+   "p75": 84382,
+   "samples": [
+    83930,
+    84002,
+    84382,
+    84058,
+    84728
+   ],
+   "stack_bytes": 29184,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "mldsa-native",
+   "operation": "sign",
+   "n": 5,
+   "median": 199722,
+   "min": 199664,
+   "max": 205784,
+   "p25": 199710,
+   "p75": 199840,
+   "samples": [
+    199664,
+    199840,
+    199710,
+    205784,
+    199722
+   ],
+   "stack_bytes": 50208,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "mldsa-native",
+   "operation": "verify",
+   "n": 5,
+   "median": 84934,
+   "min": 84814,
+   "max": 85178,
+   "p25": 84930,
+   "p75": 84978,
+   "samples": [
+    84930,
+    84814,
+    84978,
+    85178,
+    84934
+   ],
+   "stack_bytes": 30656,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "pqcrystals-ref",
+   "operation": "keygen",
+   "n": 5,
+   "median": 330468,
+   "min": 330270,
+   "max": 330996,
+   "p25": 330404,
+   "p75": 330484,
+   "samples": [
+    330996,
+    330484,
+    330468,
+    330404,
+    330270
+   ],
+   "stack_bytes": 38648,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "pqcrystals-ref",
+   "operation": "sign",
+   "n": 5,
+   "median": 1104772,
+   "min": 1103502,
+   "max": 1151842,
+   "p25": 1104178,
+   "p75": 1151250,
+   "samples": [
+    1151842,
+    1104772,
+    1151250,
+    1104178,
+    1103502
+   ],
+   "stack_bytes": 52600,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "pqcrystals-ref",
+   "operation": "verify",
+   "n": 5,
+   "median": 359262,
+   "min": 359180,
+   "max": 359298,
+   "p25": 359250,
+   "p75": 359266,
+   "samples": [
+    359262,
+    359250,
+    359298,
+    359266,
+    359180
+   ],
+   "stack_bytes": 36824,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "pqcrystals",
+   "operation": "keygen",
+   "n": 5,
+   "median": 84086,
+   "min": 84018,
+   "max": 84286,
+   "p25": 84064,
+   "p75": 84138,
+   "samples": [
+    84286,
+    84064,
+    84086,
+    84138,
+    84018
+   ],
+   "stack_bytes": 23304,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "pqcrystals",
+   "operation": "sign",
+   "n": 5,
+   "median": 195022,
+   "min": 194464,
+   "max": 196266,
+   "p25": 194870,
+   "p75": 195170,
+   "samples": [
+    195170,
+    196266,
+    195022,
+    194464,
+    194870
+   ],
+   "stack_bytes": 48840,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-44",
+   "backend": "pqcrystals",
+   "operation": "verify",
+   "n": 5,
+   "median": 90296,
+   "min": 90212,
+   "max": 90470,
+   "p25": 90258,
+   "p75": 90396,
+   "samples": [
+    90258,
+    90470,
+    90212,
+    90396,
+    90296
+   ],
+   "stack_bytes": 21480,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "jasmin",
+   "operation": "keygen",
+   "n": 5,
+   "median": 130292,
+   "min": 130110,
+   "max": 130424,
+   "p25": 130214,
+   "p75": 130406,
+   "samples": [
+    130110,
+    130292,
+    130424,
+    130214,
+    130406
+   ],
+   "stack_bytes": 62560,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "jasmin",
+   "operation": "sign",
+   "n": 5,
+   "median": 313384,
+   "min": 310032,
+   "max": 314334,
+   "p25": 310556,
+   "p75": 314286,
+   "samples": [
+    314334,
+    314286,
+    310032,
+    310556,
+    313384
+   ],
+   "stack_bytes": 92832,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "jasmin",
+   "operation": "verify",
+   "n": 5,
+   "median": 135780,
+   "min": 135736,
+   "max": 136518,
+   "p25": 135772,
+   "p75": 135858,
+   "samples": [
+    135772,
+    135858,
+    136518,
+    135736,
+    135780
+   ],
+   "stack_bytes": 64320,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "mldsa-native",
+   "operation": "keygen",
+   "n": 5,
+   "median": 145560,
+   "min": 145340,
+   "max": 145944,
+   "p25": 145420,
+   "p75": 145942,
+   "samples": [
+    145942,
+    145560,
+    145340,
+    145944,
+    145420
+   ],
+   "stack_bytes": 44576,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "mldsa-native",
+   "operation": "sign",
+   "n": 5,
+   "median": 332508,
+   "min": 332184,
+   "max": 337096,
+   "p25": 332424,
+   "p75": 333466,
+   "samples": [
+    332424,
+    337096,
+    332508,
+    332184,
+    333466
+   ],
+   "stack_bytes": 73792,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "mldsa-native",
+   "operation": "verify",
+   "n": 5,
+   "median": 142072,
+   "min": 141852,
+   "max": 142206,
+   "p25": 142002,
+   "p75": 142164,
+   "samples": [
+    142002,
+    142206,
+    142072,
+    141852,
+    142164
+   ],
+   "stack_bytes": 46112,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "pqcrystals-ref",
+   "operation": "keygen",
+   "n": 5,
+   "median": 612508,
+   "min": 612464,
+   "max": 612652,
+   "p25": 612482,
+   "p75": 612616,
+   "samples": [
+    612508,
+    612652,
+    612464,
+    612616,
+    612482
+   ],
+   "stack_bytes": 61176,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "pqcrystals-ref",
+   "operation": "sign",
+   "n": 5,
+   "median": 1911912,
+   "min": 1911348,
+   "max": 1915492,
+   "p25": 1911590,
+   "p75": 1912974,
+   "samples": [
+    1912974,
+    1915492,
+    1911590,
+    1911912,
+    1911348
+   ],
+   "stack_bytes": 80248,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "pqcrystals-ref",
+   "operation": "verify",
+   "n": 5,
+   "median": 583572,
+   "min": 583480,
+   "max": 583600,
+   "p25": 583532,
+   "p75": 583574,
+   "samples": [
+    583572,
+    583480,
+    583600,
+    583532,
+    583574
+   ],
+   "stack_bytes": 58360,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "pqcrystals",
+   "operation": "keygen",
+   "n": 5,
+   "median": 145226,
+   "min": 145178,
+   "max": 145528,
+   "p25": 145216,
+   "p75": 145352,
+   "samples": [
+    145352,
+    145528,
+    145226,
+    145178,
+    145216
+   ],
+   "stack_bytes": 28456,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "pqcrystals",
+   "operation": "sign",
+   "n": 5,
+   "median": 330730,
+   "min": 329652,
+   "max": 332330,
+   "p25": 330556,
+   "p75": 332328,
+   "samples": [
+    329652,
+    332328,
+    330556,
+    332330,
+    330730
+   ],
+   "stack_bytes": 78728,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-65",
+   "backend": "pqcrystals",
+   "operation": "verify",
+   "n": 5,
+   "median": 146988,
+   "min": 146858,
+   "max": 147586,
+   "p25": 146860,
+   "p75": 147468,
+   "samples": [
+    147468,
+    146860,
+    146858,
+    147586,
+    146988
+   ],
+   "stack_bytes": 24584,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "jasmin",
+   "operation": "keygen",
+   "n": 5,
+   "median": 205130,
+   "min": 204504,
+   "max": 205726,
+   "p25": 205090,
+   "p75": 205468,
+   "samples": [
+    205090,
+    205726,
+    205468,
+    204504,
+    205130
+   ],
+   "stack_bytes": 95328,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "jasmin",
+   "operation": "sign",
+   "n": 5,
+   "median": 386002,
+   "min": 385252,
+   "max": 389034,
+   "p25": 385914,
+   "p75": 388806,
+   "samples": [
+    386002,
+    389034,
+    388806,
+    385252,
+    385914
+   ],
+   "stack_bytes": 137632,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "jasmin",
+   "operation": "verify",
+   "n": 5,
+   "median": 213992,
+   "min": 213718,
+   "max": 214492,
+   "p25": 213848,
+   "p75": 214158,
+   "samples": [
+    214492,
+    213992,
+    214158,
+    213718,
+    213848
+   ],
+   "stack_bytes": 98304,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "mldsa-native",
+   "operation": "keygen",
+   "n": 5,
+   "median": 230902,
+   "min": 230750,
+   "max": 231744,
+   "p25": 230822,
+   "p75": 230926,
+   "samples": [
+    230750,
+    230902,
+    230822,
+    230926,
+    231744
+   ],
+   "stack_bytes": 73248,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "mldsa-native",
+   "operation": "sign",
+   "n": 5,
+   "median": 414280,
+   "min": 412690,
+   "max": 418704,
+   "p25": 414098,
+   "p75": 414518,
+   "samples": [
+    414518,
+    418704,
+    414280,
+    412690,
+    414098
+   ],
+   "stack_bytes": 113024,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "mldsa-native",
+   "operation": "verify",
+   "n": 5,
+   "median": 222216,
+   "min": 222044,
+   "max": 222990,
+   "p25": 222136,
+   "p75": 222474,
+   "samples": [
+    222044,
+    222136,
+    222990,
+    222216,
+    222474
+   ],
+   "stack_bytes": 75040,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "pqcrystals-ref",
+   "operation": "keygen",
+   "n": 5,
+   "median": 915546,
+   "min": 915232,
+   "max": 915986,
+   "p25": 915348,
+   "p75": 915744,
+   "samples": [
+    915546,
+    915744,
+    915232,
+    915986,
+    915348
+   ],
+   "stack_bytes": 98040,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "pqcrystals-ref",
+   "operation": "sign",
+   "n": 5,
+   "median": 2390980,
+   "min": 2390064,
+   "max": 2392788,
+   "p25": 2390864,
+   "p75": 2392436,
+   "samples": [
+    2390064,
+    2392788,
+    2390864,
+    2392436,
+    2390980
+   ],
+   "stack_bytes": 123256,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "pqcrystals-ref",
+   "operation": "verify",
+   "n": 5,
+   "median": 956022,
+   "min": 955734,
+   "max": 956900,
+   "p25": 956004,
+   "p75": 956588,
+   "samples": [
+    956004,
+    956588,
+    956022,
+    956900,
+    955734
+   ],
+   "stack_bytes": 93464,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "pqcrystals",
+   "operation": "keygen",
+   "n": 5,
+   "median": 232666,
+   "min": 232556,
+   "max": 232850,
+   "p25": 232622,
+   "p75": 232806,
+   "samples": [
+    232850,
+    232622,
+    232666,
+    232806,
+    232556
+   ],
+   "stack_bytes": 36680,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "pqcrystals",
+   "operation": "sign",
+   "n": 5,
+   "median": 409560,
+   "min": 409036,
+   "max": 410814,
+   "p25": 409232,
+   "p75": 410738,
+   "samples": [
+    409232,
+    410738,
+    409560,
+    410814,
+    409036
+   ],
+   "stack_bytes": 112456,
+   "heap_allocs": 0
+  },
+  {
+   "scheme": "ML-DSA-87",
+   "backend": "pqcrystals",
+   "operation": "verify",
+   "n": 5,
+   "median": 232202,
+   "min": 231788,
+   "max": 232732,
+   "p25": 231952,
+   "p75": 232728,
+   "samples": [
+    231788,
+    232728,
+    231952,
+    232732,
+    232202
+   ],
+   "stack_bytes": 31048,
+   "heap_allocs": 0
+  }
+ ]
+}
